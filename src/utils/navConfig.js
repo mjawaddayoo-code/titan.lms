@@ -1,0 +1,71 @@
+import {
+  LayoutDashboard, Users, GraduationCap, BookOpen, Layers, FileText,
+  ClipboardCheck, CalendarCheck, Award, Wallet, Megaphone, BarChart3,
+  Settings, QrCode, CreditCard, HelpCircle, ClipboardList, BookMarked,
+  UserPlus, Search, CalendarDays, TrendingUp, UserCog, MessageCircle,
+  Banknote, ShieldCheck,
+} from 'lucide-react';
+
+// Route paths mirror the routes described in the project spec
+// (/admin/..., /teacher/..., /student/...).
+export const NAV = {
+  admin: [
+    { to: '/admin/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { to: '/admin/students', label: 'Students', icon: Users },
+    { to: '/admin/applications', label: 'Course Applications', icon: UserPlus },
+    { to: '/admin/teachers', label: 'Teachers', icon: GraduationCap },
+    { to: '/admin/receptionists', label: 'Receptionists', icon: UserCog },
+    { to: '/admin/admins', label: 'Admins', icon: ShieldCheck },
+    { to: '/admin/courses', label: 'Courses & Batches', icon: BookMarked },
+    { to: '/admin/assignments', label: 'Assignments', icon: FileText },
+    { to: '/admin/attendance', label: 'Attendance', icon: CalendarCheck },
+    { to: '/admin/fees', label: 'Fee Vouchers', icon: Wallet },
+    { to: '/admin/salaries', label: 'Teacher Salaries', icon: Banknote },
+    { to: '/admin/finance', label: 'Finance', icon: TrendingUp },
+    { to: '/admin/notifications', label: 'Notifications', icon: Megaphone },
+    { to: '/admin/results', label: 'Results', icon: Award },
+    { to: '/admin/messages', label: 'Public Messages', icon: MessageCircle },
+    { to: '/admin/announcements', label: 'Announcements', icon: Megaphone },
+    { to: '/admin/reports', label: 'Reports', icon: BarChart3 },
+    { to: '/admin/settings', label: 'Settings', icon: Settings },
+  ],
+  teacher: [
+    { to: '/teacher/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { to: '/teacher/classes', label: 'My Course Batches', icon: Layers },
+    { to: '/teacher/students', label: 'My Students', icon: Users },
+    { to: '/teacher/assignments', label: 'Assignments', icon: FileText },
+    { to: '/teacher/quizzes', label: 'Quizzes', icon: HelpCircle },
+    { to: '/teacher/attendance', label: 'Attendance', icon: CalendarCheck },
+    { to: '/teacher/announcements', label: 'Announcements', icon: Megaphone },
+    { to: '/teacher/id-card', label: 'My ID Card', icon: CreditCard },
+    { to: '/teacher/settings', label: 'Settings', icon: Settings },
+  ],
+  student: [
+    { to: '/student/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { to: '/student/courses', label: 'My Courses', icon: BookOpen },
+    { to: '/student/assignments', label: 'Assignments', icon: FileText },
+    { to: '/student/quizzes', label: 'Quizzes', icon: HelpCircle },
+    { to: '/student/attendance', label: 'Attendance', icon: CalendarCheck },
+    { to: '/student/announcements', label: 'Announcements', icon: Megaphone },
+    { to: '/student/id-card', label: 'My ID Card', icon: CreditCard },
+    { to: '/student/settings', label: 'Settings', icon: Settings },
+  ],
+  receptionist: [
+    { to: '/reception/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { to: '/reception/register-student', label: 'Register Student', icon: UserPlus },
+    { to: '/reception/applications', label: 'Course Applications', icon: ClipboardList },
+    { to: '/reception/courses', label: 'Manage Courses', icon: BookMarked },
+    { to: '/reception/students', label: 'Students', icon: Users },
+    { to: '/reception/teachers', label: 'Teachers', icon: GraduationCap },
+    { to: '/reception/search', label: 'Search by Code', icon: Search },
+    { to: '/reception/attendance', label: 'Attendance', icon: CalendarCheck },
+    { to: '/reception/mark-attendance', label: 'Mark Attendance', icon: ClipboardCheck },
+    { to: '/reception/qr-attendance', label: 'QR Attendance', icon: QrCode },
+    { to: '/reception/id-cards', label: 'ID Cards', icon: CreditCard },
+    { to: '/reception/vouchers', label: 'Fee Vouchers', icon: Wallet },
+    { to: '/reception/events', label: 'Events', icon: CalendarDays },
+    { to: '/reception/settings', label: 'Settings', icon: Settings },
+  ],
+};
+
+export const ROLE_LABEL = { admin: 'Admin', teacher: 'Teacher', student: 'Student', receptionist: 'Reception' };

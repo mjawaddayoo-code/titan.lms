@@ -1,0 +1,14 @@
+import React, { useState } from 'react';
+import { UserPlus } from 'lucide-react';
+import Input from '../common/Input.jsx';
+import Select from '../common/Select.jsx';
+import Button from '../common/Button.jsx';
+import PhotoCapture from '../common/PhotoCapture.jsx';
+
+export default function StudentRegistrationWizard({ classes = [], onSubmit, submitting = false }) {
+  const [form, setForm] = useState({ name: '', classId: classes[0]?._id || '', dob: '', gender: '', address: '', photo: null, fee: '', email: '', phone: '', guardian: '' });
+  const [error, setError] = useState('');
+  const set = (key, value) => setForm(prev => ({ ...prev, [key]: value }));
+  const submit = async (e) => { e.preventDefault(); setError(''); if (!form.name.trim() || !form.classId) { setError('Student name and class are required.'); return; } if (form.fee !== '' && Number(form.fee) < 0) { setError('Fee cannot be negative.'); return; } await onSubmit({ ...form, fee: form.fee === '' ? 0 : Number(form.fee) }); };
+  return <form onSubmit={submit} className="space-y-5"><div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-600">Register the student details below. No parent account is created.</div>{error && <p role="alert" className="rounded-lg bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}<div className="grid gap-4 sm:grid-cols-2"><Input label="Student Name" value={form.name} onChange={e => set('name', e.target.value)} required/><Select label="Class / Batch" value={form.classId} onChange={e => set('classId', e.target.value)} required><option value="">Select class</option>{classes.map(c => <option key={c._id} value={c._id}>{c.name}</option>)}</Select><Input label="Email (optional)" type="email" value={form.email} onChange={e => set('email', e.target.value)}/><Input label="Phone (optional)" value={form.phone} onChange={e => set('phone', e.target.value)}/><Input label="Guardian name (optional)" value={form.guardian} onChange={e => set('guardian', e.target.value)}/><Input label="Date of birth (optional)" type="date" value={form.dob} onChange={e => set('dob', e.target.value)}/><Select label="Gender (optional)" value={form.gender} onChange={e => set('gender', e.target.value)}><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></Select><Input label="Fee" type="number" min="0" value={form.fee} onChange={e => set('fee', e.target.value)}/><div className="sm:col-span-2"><Input label="Address (optional)" value={form.address} onChange={e => set('address', e.target.value)}/></div><div className="sm:col-span-2"><PhotoCapture value={form.photo} onChange={v => set('photo', v)}/></div></div><div className="flex justify-end"><Button type="submit" disabled={submitting}><UserPlus size={16}/>{submitting ? 'Saving...' : 'Register Student'}</Button></div></form>;
+}
